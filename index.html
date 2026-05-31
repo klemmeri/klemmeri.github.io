@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Atmosphere Explained — for Non-Scientists</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --navy: #1B3A5C;
+    --navy-dark: #0a2440;
+    --navy-mid: #2E5A8E;
+    --sky: #4a9fd4;
+    --sky-light: #d4eef8;
+    --cream: #FBF8F2;
+    --warm-white: #FFFFFF;
+    --text-dark: #1a1a2e;
+    --text-mid: #3a4a5c;
+    --text-muted: #6a7a8c;
+    --border: #e0e8f0;
+  }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Source Serif 4', Georgia, serif; background: var(--cream); color: var(--text-dark); line-height: 1.7; }
+
+  /* NAV */
+  nav { background: var(--navy-dark); padding: 0.75rem 2rem; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 100; }
+  .nav-brand { font-family: 'Inter', sans-serif; font-size: 0.82rem; font-weight: 600; color: #88b4d8; letter-spacing: 0.05em; }
+  .nav-brand span { color: #c8ddf0; }
+  .nav-links { display: flex; gap: 1.5rem; list-style: none; }
+  .nav-links a { font-family: 'Inter', sans-serif; font-size: 0.78rem; color: #88b4d8; text-decoration: none; transition: color 0.2s; }
+  .nav-links a:hover { color: #c8ddf0; }
+
+  /* HERO */
+  .hero { background: linear-gradient(175deg, var(--navy-dark) 0%, var(--navy) 55%, var(--navy-mid) 100%); padding: 5rem 2rem 4rem; text-align: center; position: relative; overflow: hidden; }
+  .hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 0%, rgba(74,159,212,0.15) 0%, transparent 70%); }
+  .hero-inner { position: relative; z-index: 1; max-width: 720px; margin: 0 auto; }
+  .hero-eyebrow { font-family: 'Inter', sans-serif; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--sky); margin-bottom: 1.2rem; }
+  .hero h1 { font-family: 'Playfair Display', Georgia, serif; font-size: clamp(2.2rem, 5vw, 3.4rem); color: #e8f2fa; line-height: 1.15; margin-bottom: 0.5rem; }
+  .hero-sub { font-family: 'Playfair Display', Georgia, serif; font-style: italic; font-size: clamp(1.1rem, 2.5vw, 1.5rem); color: #88b4d8; margin-bottom: 1.8rem; }
+  .hero-tagline { font-size: 1.05rem; color: #a8c4d8; max-width: 560px; margin: 0 auto 2rem; }
+  .hero-byline { font-family: 'Inter', sans-serif; font-size: 0.8rem; color: #6a9ab8; }
+  .hero-byline strong { color: #88b4d8; }
+
+  /* SECTIONS */
+  .section { padding: 4rem 2rem; max-width: 900px; margin: 0 auto; }
+  .section-eyebrow { font-family: 'Inter', sans-serif; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--sky); margin-bottom: 0.6rem; }
+  .section-title { font-family: 'Playfair Display', serif; font-size: 1.9rem; color: var(--navy); margin-bottom: 0.5rem; }
+  .section-intro { color: var(--text-mid); font-size: 1.05rem; margin-bottom: 2.5rem; max-width: 600px; }
+
+  /* BOOK CARDS */
+  .books-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+  @media (max-width: 680px) { .books-grid { grid-template-columns: 1fr; } }
+
+  .book-card { background: var(--warm-white); border: 1px solid var(--border); border-radius: 12px; padding: 2rem; position: relative; }
+  .book-card.available { border-top: 4px solid var(--sky); }
+  .book-card.available-2 { border-top: 4px solid #2d8a5e; }
+  .book-num { font-family: 'Inter', sans-serif; font-size: 0.68rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--sky); margin-bottom: 0.4rem; }
+  .book-num.book-2-label { color: #2d8a5e; }
+  .book-tag { display: inline-block; font-family: 'Inter', sans-serif; font-size: 0.65rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.2rem 0.6rem; border-radius: 20px; margin-bottom: 0.8rem; }
+  .tag-available { background: #e6f4ff; color: var(--sky); }
+  .tag-available-2 { background: #e6f4ee; color: #2d8a5e; }
+  .book-title { font-family: 'Playfair Display', serif; font-size: 1.2rem; line-height: 1.3; color: var(--navy); margin-bottom: 0.4rem; }
+  .book-subtitle { font-size: 0.92rem; color: var(--text-muted); font-style: italic; margin-bottom: 1rem; }
+  .book-desc { font-size: 0.93rem; color: var(--text-mid); line-height: 1.65; margin-bottom: 1.2rem; }
+  .book-topics { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1.4rem; }
+  .topic-chip { font-family: 'Inter', sans-serif; font-size: 0.65rem; font-weight: 500; padding: 0.22rem 0.55rem; border-radius: 4px; background: #f0f4f8; color: var(--text-mid); border: 1px solid var(--border); }
+  .book-ask-btn { font-family: 'Inter', sans-serif; font-size: 0.8rem; font-weight: 600; color: var(--sky); text-decoration: none; cursor: pointer; background: none; border: none; padding: 0; }
+  .book-ask-btn:hover { color: var(--navy); }
+  .book-ask-btn.btn-2 { color: #2d8a5e; }
+  .book-ask-btn.btn-2:hover { color: var(--navy); }
+
+  /* Q&A SECTION */
+  .qa-section { background: var(--navy-dark); padding: 4rem 2rem; }
+  .qa-inner { max-width: 780px; margin: 0 auto; }
+  .qa-eyebrow { font-family: 'Inter', sans-serif; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--sky); margin-bottom: 0.6rem; }
+  .qa-title { font-family: 'Playfair Display', serif; font-size: 1.9rem; color: #e8f2fa; margin-bottom: 0.6rem; }
+  .qa-desc { font-size: 0.95rem; color: #88b4d8; margin-bottom: 2rem; max-width: 600px; }
+
+  /* BOOK SELECT */
+  .book-select { display: flex; gap: 0.75rem; margin-bottom: 2rem; flex-wrap: wrap; }
+  .book-sel-btn { font-family: 'Inter', sans-serif; font-size: 0.8rem; font-weight: 500; padding: 0.5rem 1.1rem; border-radius: 6px; border: 1px solid rgba(200,221,240,0.3); background: rgba(255,255,255,0.06); color: #a8c4d8; cursor: pointer; transition: all 0.18s; }
+  .book-sel-btn:hover { background: rgba(74,159,212,0.15); color: #c8ddf0; }
+  .book-sel-btn.active { background: var(--sky); color: white; border-color: var(--sky); }
+  .book-sel-btn.active.btn2 { background: #2d8a5e; border-color: #2d8a5e; }
+  .book-sel-btn.active.btn3 { background: #8a5c2d; border-color: #8a5c2d; }
+
+  /* INPUT */
+  .qa-form { display: flex; gap: 0.75rem; margin-bottom: 1rem; }
+  #q-input { flex: 1; background: rgba(255,255,255,0.07); border: 1px solid rgba(74,159,212,0.3); border-radius: 8px; padding: 0.75rem 1rem; color: #e8f2fa; font-family: 'Source Serif 4', serif; font-size: 0.95rem; outline: none; resize: none; min-height: 52px; }
+  #q-input::placeholder { color: #4a6a84; }
+  #q-input:focus { border-color: rgba(74,159,212,0.65); background: rgba(255,255,255,0.1); }
+  #ask-btn { font-family: 'Inter', sans-serif; font-size: 0.85rem; font-weight: 600; padding: 0 1.4rem; background: var(--sky); color: white; border: none; border-radius: 8px; cursor: pointer; white-space: nowrap; transition: background 0.18s; min-height: 52px; }
+  #ask-btn:hover { background: #3a8fbf; }
+  #ask-btn:disabled { opacity: 0.6; cursor: default; }
+  .qa-hint { font-family: 'Inter', sans-serif; font-size: 0.72rem; color: #4a6a84; margin-bottom: 2rem; }
+  #q-label { font-family: 'Inter', sans-serif; font-size: 0.75rem; font-weight: 600; color: #5a8aaa; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 0.5rem; }
+
+  /* THREAD */
+  .qa-thread { display: flex; flex-direction: column; gap: 1.5rem; }
+  .qa-pair { background: rgba(255,255,255,0.05); border: 1px solid rgba(74,159,212,0.15); border-radius: 10px; overflow: hidden; }
+  .qa-question { padding: 1rem 1.25rem 0.9rem; border-bottom: 1px solid rgba(74,159,212,0.12); }
+  .qa-q-label { font-family: 'Inter', sans-serif; font-size: 0.65rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--sky); opacity: 0.7; margin-bottom: 0.35rem; }
+  .qa-q-text { font-size: 0.95rem; color: #c8ddf0; }
+  .qa-answer { padding: 1rem 1.25rem; }
+  .qa-a-label { font-family: 'Inter', sans-serif; font-size: 0.65rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #88b4d8; opacity: 0.7; margin-bottom: 0.35rem; }
+  .qa-a-text { font-size: 0.96rem; color: #a8c4d8; line-height: 1.75; white-space: pre-wrap; }
+  .qa-a-text.loading { color: #4a6a84; font-style: italic; }
+  .complex-note { margin-top: 0.85rem; font-family: 'Inter', sans-serif; font-size: 0.8rem; color: #7aaa88; background: rgba(45,138,94,0.1); border: 1px solid rgba(45,138,94,0.2); border-radius: 6px; padding: 0.6rem 0.85rem; }
+  .complex-note a { color: #7aaa88; }
+
+  /* AUTHORS */
+  .authors-section { background: white; }
+  .authors-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+  @media (max-width: 600px) { .authors-grid { grid-template-columns: 1fr; } }
+  .author-card { display: flex; gap: 1.1rem; align-items: flex-start; }
+  .author-avatar { width: 52px; height: 52px; border-radius: 50%; background: linear-gradient(135deg, var(--navy), var(--sky)); display: flex; align-items: center; justify-content: center; font-family: 'Inter', sans-serif; font-size: 0.85rem; font-weight: 700; color: white; flex-shrink: 0; }
+  .author-name { font-family: 'Inter', sans-serif; font-size: 0.95rem; font-weight: 600; color: var(--navy); margin-bottom: 0.15rem; }
+  .author-title { font-family: 'Inter', sans-serif; font-size: 0.75rem; color: var(--sky); margin-bottom: 0.6rem; }
+  .author-bio { font-size: 0.87rem; color: var(--text-mid); line-height: 1.65; }
+
+  /* FOOTER */
+  /* COMMUNITY */
+  .community-section { background: var(--cream); padding: 4rem 2rem; border-top: 1px solid var(--border); }
+  .community-inner { max-width: 900px; margin: 0 auto; }
+  .community-grid { display: grid; grid-template-columns: 1fr; max-width: 480px; gap: 2rem; margin-top: 2rem; }
+  @media (max-width: 600px) { .community-grid { grid-template-columns: 1fr; } }
+  .community-card { background: var(--warm-white); border: 1px solid var(--border); border-radius: 12px; padding: 2rem; }
+  .community-card-icon { font-size: 1.6rem; margin-bottom: 0.8rem; }
+  .community-card-title { font-family: 'Playfair Display', serif; font-size: 1.2rem; color: var(--navy); margin-bottom: 0.5rem; }
+  .community-card-desc { font-size: 0.9rem; color: var(--text-mid); line-height: 1.65; margin-bottom: 1.4rem; }
+  .community-btn { display: inline-block; font-family: 'Inter', sans-serif; font-size: 0.82rem; font-weight: 600; padding: 0.55rem 1.2rem; border-radius: 6px; text-decoration: none; transition: all 0.18s; }
+  .community-btn-reddit { background: #ff4500; color: white; }
+  .community-btn-reddit:hover { background: #cc3700; }
+  .community-btn-disqus { background: var(--navy-mid); color: white; }
+  .community-btn-disqus:hover { background: var(--navy-dark); }
+  .disqus-wrap { margin-top: 2rem; }
+
+  footer { background: var(--navy-dark); padding: 2rem; text-align: center; }
+  .footer-brand { font-family: 'Playfair Display', serif; font-size: 1rem; color: #88b4d8; margin-bottom: 0.4rem; }
+  .footer-meta { font-family: 'Inter', sans-serif; font-size: 0.72rem; color: #4a6a84; line-height: 1.9; }
+  .footer-meta a { color: #5a8aaa; text-decoration: none; }
+  .footer-meta a:hover { color: #88b4d8; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-brand">The Atmosphere Explained <span>— for Non-Scientists</span></div>
+  <ul class="nav-links">
+    <li><a href="#books">Books</a></li>
+    <li><a href="#qa">Ask a Question</a></li>
+    <li><a href="#authors">Authors</a></li>
+    <li><a href="#community">Community</a></li>
+  </ul>
+</nav>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-eyebrow">A book series</div>
+    <h1>The Atmosphere Explained</h1>
+    <div class="hero-sub">for Non-Scientists</div>
+    <p class="hero-tagline">A series of books that explain atmospheric science the way it should have been explained all along — no equations, no jargon, no politics. Just clear reasoning, plain language, and evidence you can follow yourself.</p>
+    <div class="hero-byline">By <strong>Mark L. Morrissey</strong> and <strong>Susan Postawko</strong><br>Professors Emeriti — School of Meteorology, University of Oklahoma</div>
+  </div>
+</div>
+
+<div class="section" id="books">
+  <div class="section-eyebrow">The Series</div>
+  <div class="section-title">Each book, one topic</div>
+  <p class="section-intro">Each book in this series takes one topic in atmospheric science that affects everyone's life — and explains it from the ground up, in plain language, for readers with no science background. You will not be told what to think. You will be shown how to think it through yourself.</p>
+
+  <div class="books-grid">
+    <!-- BOOK 1 -->
+    <div class="book-card available">
+      <div class="book-num">Book 1</div>
+      <div class="book-tag tag-available">Available now</div>
+      <div class="book-title">What Greenhouse Gases Really Do</div>
+      <div class="book-subtitle">They Don't Turn Up the Sun — They Redistribute Heat</div>
+      <p class="book-desc">The greenhouse effect is one of the most talked-about topics in science — and one of the most poorly explained. Starting with something as familiar as a house and its insulation, this book walks you through the actual physics step by step until the conclusion is something you arrive at yourself, not something you are told.</p>
+      <div class="book-topics">
+        <span class="topic-chip">The House Analogy</span>
+        <span class="topic-chip">Greenhouse Gas Molecules</span>
+        <span class="topic-chip">The Atmospheric Fingerprint</span>
+        <span class="topic-chip">800,000 Years of Ice Cores</span>
+        <span class="topic-chip">Three Lines of Evidence</span>
+        <span class="topic-chip">Weather &amp; Energy</span>
+      </div>
+      <button class="book-ask-btn" onclick="selectBook(1)">Ask a question about this book →</button>
+    </div>
+
+    <!-- BOOK 2 -->
+    <div class="book-card available-2">
+      <div class="book-num book-2-label">Book 2</div>
+      <div class="book-tag tag-available-2">Available now</div>
+      <div class="book-title">Why the Tropics Matter</div>
+      <div class="book-subtitle">A Guide to Tropical Weather and Its Global Reach</div>
+      <p class="book-desc">Most people in mid-latitudes never think about tropical weather — yet it controls a surprising amount of what happens in their own backyard. This book explains how the tropics act as the engine of the entire global weather system, and why hurricanes, El Niño, monsoons, and atmospheric rivers are more connected to your daily life than you realize.</p>
+      <div class="book-topics">
+        <span class="topic-chip">The Hadley Cell</span>
+        <span class="topic-chip">Jet Streams</span>
+        <span class="topic-chip">El Niño &amp; La Niña</span>
+        <span class="topic-chip">The MJO</span>
+        <span class="topic-chip">Hurricanes</span>
+        <span class="topic-chip">Monsoons</span>
+        <span class="topic-chip">Atmospheric Rivers</span>
+      </div>
+      <button class="book-ask-btn btn-2" onclick="selectBook(2)">Ask a question about this book →</button>
+    </div>
+
+    <!-- BOOK 3 -->
+    <div class="book-card available-3">
+      <div class="book-num book-3-label">Book 3</div>
+      <div class="book-tag tag-available-3">Available now</div>
+      <div class="book-title">The Restless Molecule</div>
+      <div class="book-subtitle">Water, Air, and the Physics of Weather</div>
+      <p class="book-desc">Everything in the atmosphere that matters — clouds, rain, storms, the greenhouse effect — begins with a single water molecule deciding whether to stay liquid or become vapor. This book follows that molecule from a covered cup all the way to hurricanes, monsoons, and the global water cycle.</p>
+      <div class="book-topics">
+        <span class="topic-chip">Evaporation &amp; Condensation</span>
+        <span class="topic-chip">Rising Air</span>
+        <span class="topic-chip">Lapse Rates</span>
+        <span class="topic-chip">The Dew Point</span>
+        <span class="topic-chip">Orographic Rainfall</span>
+        <span class="topic-chip">The ITCZ</span>
+        <span class="topic-chip">What Makes It Rain</span>
+      </div>
+      <button class="book-ask-btn btn-3" onclick="selectBook(3)">Ask a question about this book →</button>
+    </div>
+  </div>
+</div>
+
+<div class="qa-section" id="qa">
+  <div class="qa-inner">
+    <div class="qa-eyebrow">Ask the authors — AI-powered Q&amp;A</div>
+    <div class="qa-title">Have a question about our books?</div>
+    <p class="qa-desc">Select the book below and ask away. Answers are grounded in the book's content and written in the same plain-language spirit as the chapters themselves. For questions that go deeper, you will be directed to contact the authors directly.</p>
+
+    <div class="book-select">
+      <button class="book-sel-btn active" id="sel-1" onclick="selectBook(1)">Book 1 — What Greenhouse Gases Really Do</button>
+      <button class="book-sel-btn btn2" id="sel-2" onclick="selectBook(2)">Book 2 — Why the Tropics Matter</button>
+      <button class="book-sel-btn btn3" id="sel-3" onclick="selectBook(3)">Book 3 — The Restless Molecule</button>
+    </div>
+
+    <div id="q-label">Ask about Book 1 — Greenhouse Gases</div>
+    <div class="qa-form">
+      <textarea id="q-input" rows="1" placeholder="Ask about any concept in the book — the house analogy, greenhouse gas molecules, the ice cores, stratospheric cooling, weather, or anything else you're curious about…"></textarea>
+      <button id="ask-btn" onclick="askQuestion()">Ask →</button>
+    </div>
+    <div class="qa-hint">Press Ask, or use Ctrl+Enter. Answers draw on the full content of the selected book.</div>
+
+    <div id="qa-thread" class="qa-thread"></div>
+  </div>
+</div>
+
+<div class="authors-section" id="authors">
+  <div class="section">
+    <div class="section-eyebrow">About the authors</div>
+    <div class="section-title">Mark &amp; Susan</div>
+    <div class="authors-grid">
+      <div class="author-card">
+        <div class="author-avatar">MM</div>
+        <div>
+          <div class="author-name">Mark L. Morrissey</div>
+          <div class="author-title">Professor Emeritus, University of Oklahoma</div>
+          <p class="author-bio">Mark spent 24 years as a faculty member in the School of Meteorology at the University of Oklahoma, earning tenure in just three years. He has 54 refereed publications and was Principal Investigator on 28 grants, including a five-year NASA EPSCoR program. He served as PI-GCOS Coordinator in Apia, Samoa, and co-founded the SPARCE program with Susan to bring atmospheric science education to Pacific island communities.</p>
+        </div>
+      </div>
+      <div class="author-card">
+        <div class="author-avatar">SP</div>
+        <div>
+          <div class="author-name">Susan Postawko</div>
+          <div class="author-title">Professor Emerita, University of Oklahoma</div>
+          <p class="author-bio">Susan was a meteorology professor in the School of Meteorology at the University of Oklahoma, where she and Mark worked together for many years. As co-director of the SPARCE program, she brought atmospheric science education to communities across the Pacific whose daily lives were directly shaped by the science. Her commitment to plain-language communication is at the heart of this series.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="community-section" id="community">
+  <div class="community-inner">
+    <div class="section-eyebrow">Community</div>
+    <div class="section-title">Join the conversation</div>
+    <p class="section-intro">Ask questions, share what you learned, or discuss the science with other readers.</p>
+
+    <div class="community-grid">
+      <!-- Reddit card -->
+      <div class="community-card">
+        <div class="community-card-icon">🟠</div>
+        <div class="community-card-title">Discuss on Reddit</div>
+        <p class="community-card-desc">Join the discussion on Reddit — share your questions, thoughts on the books, or anything about atmospheric science you'd like to explore with other readers and the authors.</p>
+        <a class="community-btn community-btn-reddit" href="https://www.reddit.com/user/Charming-Guide1301/submitted/" target="_blank" rel="noopener noreferrer">Visit our Reddit posts →</a>
+      </div>
+
